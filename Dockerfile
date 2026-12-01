@@ -21,7 +21,7 @@ COPY src/ src/
 COPY --from=web /src/src/Desertod.Api/wwwroot src/Desertod.Api/wwwroot
 RUN dotnet publish src/Desertod.Api/Desertod.Api.csproj -c Release -o /out/api --no-restore
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS api
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS api
 WORKDIR /app
 RUN mkdir -p /keys && chown $APP_UID /keys
 COPY --from=build /out/api .
